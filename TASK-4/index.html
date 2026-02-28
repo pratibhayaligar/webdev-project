@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Advanced Task Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>🚀 Smart Task Planner</h1>
+
+<div class="top-controls">
+<input type="text" id="taskInput" placeholder="Enter Task">
+<input type="date" id="taskDate">
+<input type="time" id="taskTime">
+<button onclick="addTask()">Add</button>
+</div>
+
+<div class="extra-controls">
+<input type="text" id="searchInput" placeholder="Search Task" onkeyup="searchTask()">
+<select onchange="filterTasks(this.value)">
+<option value="all">All</option>
+<option value="completed">Completed</option>
+<option value="pending">Pending</option>
+</select>
+<button onclick="clearAll()">Clear All</button>
+<button onclick="toggleTheme()">🌙</button>
+</div>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

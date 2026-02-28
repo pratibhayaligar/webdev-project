@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SkillCraft Quiz Game</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+}
+
+.container {
+    width: 450px;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    color: white;
+    text-align: center;
+    animation: fade 0.5s ease-in-out;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.progress-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00f260, #0575e6);
+    transition: width 0.4s ease;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+.option {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 15px;
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    color: white;
+    transition: 0.3s;
+}
+
+.option:hover {
+    transform: scale(1.07);
+}
+
+.correct {
+    background: linear-gradient(90deg, #00c853, #64dd17) !important;
+}
+
+.wrong {
+    background: linear-gradient(90deg, #d50000, #ff1744) !important;
+}
+
+#nextBtn, #restartBtn {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 15px;
+    background: linear-gradient(90deg, #00dbde, #fc00ff);
+    color: white;
+    display: none;
+    transition: 0.3s;
+}
+
+#nextBtn:hover, #restartBtn:hover {
+    transform: scale(1.07);
+}
+
+#result {
+    margin-top: 15px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <h2 id="question"></h2>
+    <div id="options"></div>
+
+    <button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+    <button id="restartBtn" onclick="restartQuiz()">Restart Quiz</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+
+let quiz = [
+{
+question: "HTML stands for?",
+options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyperlinks", "Home Tool Markup"],
+answer: 0
+},
+{
+question: "Which language is used for styling?",
+options: ["HTML", "CSS", "Python", "Java"],
+answer: 1
+},
+{
+question: "Which is JavaScript framework?",
+options: ["React", "HTML", "CSS", "SQL"],
+answer: 0
+},
+{
+question: "Which tag is used for image?",
+options: ["&lt;img&gt;", "&lt;div&gt;", "&lt;p&gt;", "&lt;h1&gt;"],
+answer: 0
+},
+{
+question: "CSS stands for?",
+options: ["Creative Style Sheets", "Cascading Style Sheets", "Color Style Sheet", "Computer Style Sheet"],
+answer: 1
+}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    answered = false;
+    document.getElementById("nextBtn").style.display = "none";
+
+    document.getElementById("question").innerText = quiz[current].question;
+
+    let optionsHTML = "";
+
+    quiz[current].options.forEach((opt, index) => {
+        optionsHTML +=
+        `<button class="option" onclick="checkAnswer(this, ${index})">${opt}</button>`;
+    });
+
+    document.getElementById("options").innerHTML = optionsHTML;
+
+    let progressPercent = ((current) / quiz.length) * 100;
+    document.getElementById("progressFill").style.width = progressPercent + "%";
+}
+
+function checkAnswer(button, index) {
+
+    if (answered) return;
+    answered = true;
+
+    let correctIndex = quiz[current].answer;
+    let buttons = document.querySelectorAll(".option");
+
+    if (index === correctIndex) {
+        button.classList.add("correct");
+        score++;
+    } else {
+        button.classList.add("wrong");
+        buttons[correctIndex].classList.add("correct");
+    }
+
+    document.getElementById("nextBtn").style.display = "block";
+}
+
+function nextQuestion() {
+
+    current++;
+
+    if (current < quiz.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+
+    document.getElementById("question").innerText = "Quiz Completed 🎉";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("nextBtn").style.display = "none";
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    let percentage = Math.round((score / quiz.length) * 100);
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " / " + quiz.length +
+        "<br>Percentage: " + percentage + "%";
+
+    document.getElementById("restartBtn").style.display = "block";
+}
+
+function restartQuiz() {
+    current = 0;
+    score = 0;
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("restartBtn").style.display = "none";
+    loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
